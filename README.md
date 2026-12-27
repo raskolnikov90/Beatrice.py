@@ -52,17 +52,16 @@ A paid version of this tool is available at: https://buymeacoffee.com/lainkusana
 - Parse bytes from YARA rules and DefenderCheck output and use them to generate more patches.
 - Parse strings from YARA rules to modify strings on binaries and executable.
 - Obfuscate Import Address Table.
+- Modifies Adaptix API Hashing.
 - Support to obfuscate dotnet/C# binaries.
 - Generate new potential detection bytes that can be used to create YARA rules.
 - Includes a PDF showing how the tool can be used for Antivirus and EDR evasion as well as how to use it to test and create detection rules.
 
-# Tests against Windows Defender and Elastic YARA rules ( April 2026 Public Version )
+# Tests against Windows Defender and Elastic YARA rules ( December 2026 Public Version )
 
 ### Executables (.exe)
 
-**Mimikatz with obfuscated strings** → [Evades Defender, see my Medium article.](https://medium.com/@luisgerardomoret_69654/modifying-mimikatz-to-evade-defender-2026-dc701000289d)
-
-**Metasploit** stageless reverse shell tcp → Inconsistent results against Defender sometimes it evades Defender sometimes it’s detected, evades Elastic YARA rules.
+**Mimikatz with obfuscated strings** → [See my Medium article.](https://medium.com/@luisgerardomoret_69654/modifying-mimikatz-to-evade-defender-2026-dc701000289d) Note: may need to modify the string modification script
 
 **Havoc** payload with default profile and no modification  → Evades Defender (shown on gif above), detected by Elastic YARA due to default hashing and default profile.
 
@@ -70,9 +69,9 @@ A paid version of this tool is available at: https://buymeacoffee.com/lainkusana
 
 **Sliver** with skip-symbols option → Detected by both Defender and Elastic YARA due to strings.
 
-**AdaptixC2** payload with IAT Hiding → Already evasive against Defender but tool may help if Microsoft creates more signatures, evades Elastic YARA rules.
+**AdaptixC2** payload with IAT Hiding → Evades Defender, evades Elastic YARA rules.
 
-**CobaltStrike** stageless payload → Bypassed detection bytes but still detected by few strings.
+**CobaltStrike** stageless payload → Evades Defender.
 
 ### Raw binaries / Shellcode (.bin)
 
@@ -88,13 +87,8 @@ Using [DefenderYara](https://github.com/roadwy/DefenderYara/tree/main/Trojan/Win
 
 **AdaptixC2** payload with IAT Hiding → Evades YARA rules.
 
-**CobaltStrike** stageless payload → Bypassed detection bytes but still detected by few strings.
+**CobaltStrike** stageless payload → Evades YARA rules.
 
-**Donut** shellcode  → Evades YARA rules.
-
-Notes on Havoc: Ran on Docker to solve compiler compatibility issues so payloads compile as they originally do before using the tool.
-
-Notes on CobaltStrike: I don’t own license, I have access to a course that provides labs and includes CobaltStrike.
 
 # Known Issues
 
